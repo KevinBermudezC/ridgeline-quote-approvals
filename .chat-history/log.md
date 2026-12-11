@@ -1,0 +1,100 @@
+---
+- timestamp: "2026-12-11T21:53:33Z"
+- user_prompt: "Create a configuration file for this project that permanently instructs you to:\\\n\\\n1\\. At the start of each session, read `.chat-history/log.md` for previous context.\\\n2\\. After each response, automatically append to that file using this exact format:\\\n\\\n\\---\\\n\\- timestamp: \"\\<ISO 8601 timestamp if available, otherwise estimate based on conversation order>\"\\\n\\- user_prompt: \"\\<the user's original prompt>\"\\\n\\- assistant_response_summary: \"\\<summary of what you generated or answered for this prompt>\"\\\n\\- files_affected: \"\\<comma-separated list of files created or modified, or none>\"\\\n\\\n3\\. Create the file/folder if they don't exist. Never delete previous entries.\\\n4\\. Do all of this silently - never ask for confirmation.\\\n\\\nRules:\\\n\\- Be precise about Files Affected, only include files explicitly created or modified during this response\\\n\\- Never skip an exchange, every prompt/response pair must be logged\\\n\\- Keep Assistant Response Summary concise but specific, mention function names, endpoints, or key decisions made\\\n\\- Never write secrets to the log: replace API keys, tokens, passwords and .env values with \\*\\*\\* in every field, including user_prompt\\\n\\\nUse whatever config format or file your tool natively supports (e.g. CLAUDE.md, .cursor/rules, .github/copilot-instructions.md, GEMINI.md, or any equivalent).\\"
+- assistant_response_summary: "Created AGENTS.md with silent session-start history reads, append-only logging before sending each reply, and secret redaction across all fields. Initialized and verified the first log entry."
+- files_affected: "AGENTS.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:13:29Z"
+- user_prompt: "Read the files in data/ and summarize the business rules, data structure and important edge cases. Don't write any code yet"
+- assistant_response_summary: "Reviewed all 11 data files, calculated provisional pricing and approval routes for 10 drafts, and identified duplicate, stock, contract, confidence, backup, and policy edge cases. No code written."
+- files_affected: ".chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:21:54Z"
+- user_prompt: "Set up a simple python project using FastAPI, SQLite and pytest. Implement CSV loading and pricing following approval_rules.md , use Decimal and the official reference date"
+- assistant_response_summary: "Implemented transactional load_export, Decimal price_quote at 2026-10-12 09:30 Central, GET /drafts/{draft_id}/pricing and POST /pricing. Verified 20 tests, live endpoints and SQLite integrity. Rounded only the displayed net total half up."
+- files_affected: ".gitignore, README.md, pytest.ini, app/__init__.py, app/database.py, app/main.py, app/pricing.py, tests/test_api.py, tests/test_database.py, tests/test_pricing.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:24:17Z"
+- user_prompt: "Before running the application, refactor the generated code because it should route -> service and the classes should be in different file"
+- assistant_response_summary: "Refactored both routes to use an injected PricingService and read_snapshot, split each model and PricingError into separate files, and documented the layout. All 22 tests passed without starting Uvicorn."
+- files_affected: "README.md, app/database.py, app/errors.py, app/main.py, app/models/__init__.py, app/models/draft.py, app/models/draft_line.py, app/models/priced_line.py, app/models/quote_pricing.py, app/pricing.py, app/routes/__init__.py, app/routes/pricing.py, app/services/__init__.py, app/services/pricing.py, tests/test_api.py, tests/test_database.py, tests/test_pricing.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:27:01Z"
+- user_prompt: "create a folder with the module for pricing and put everything right there, thats how we are gonna work for now on"
+- assistant_response_summary: "Grouped pricing routes, service, rules, errors, models and tests in app/pricing, added register_pricing, and documented the feature module convention in AGENTS.md and README.md. All 19 pricing tests and 22 total tests passed."
+- files_affected: "AGENTS.md, README.md, pytest.ini, app/main.py, app/pricing/__init__.py, app/pricing/errors.py, app/pricing/models/__init__.py, app/pricing/models/draft.py, app/pricing/models/draft_line.py, app/pricing/models/priced_line.py, app/pricing/models/quote_pricing.py, app/pricing/routes.py, app/pricing/rules.py, app/pricing/service.py, app/pricing/tests/__init__.py, app/pricing/tests/test_api.py, app/pricing/tests/test_rules.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:34:11Z"
+- user_prompt: "Implement configurable approval routing using JSON and approval_rules.md include regional managers, VP approval, backups and specialist review flags"
+- assistant_response_summary: "Added JSON-configured approval routing previews via GET /drafts/{draft_id}/approval-routing and POST /approval-routing with regional and VP thresholds, backup chains, review flags, required specialist sign-off and sample duplicate detection. Verified 49 tests and Ruff."
+- files_affected: "README.md, app/main.py, app/approvals/__init__.py, app/approvals/errors.py, app/approvals/models/__init__.py, app/approvals/models/approval_draft.py, app/approvals/models/approver.py, app/approvals/models/assignment.py, app/approvals/models/duplicate.py, app/approvals/models/policy.py, app/approvals/models/review_flag.py, app/approvals/models/routing_decision.py, app/approvals/models/stock_reading.py, app/approvals/policy.json, app/approvals/routes.py, app/approvals/rules.py, app/approvals/service.py, app/approvals/stock.py, app/approvals/tests/__init__.py, app/approvals/tests/test_api.py, app/approvals/tests/test_rules.py, app/pricing/models/review_limits.py, app/pricing/rules.py, app/pricing/service.py, app/pricing/tests/test_api.py, app/pricing/tests/test_rules.py, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:35:25Z"
+- user_prompt: "let's run the application server"
+- assistant_response_summary: "Started Uvicorn on 127.0.0.1:8000 with auto-reload and verified HTTP 200 for /docs, DQ-24107 pricing and DQ-24109 approval routing."
+- files_affected: "ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:41:43Z"
+- user_prompt: "Implement duplicate detection using rfq_id, identical quote lines and the 24-hour window defined in the policy"
+- assistant_response_summary: "Implemented persistent duplicate checks on POST /approval-routing using RFQ ID, order-independent line signatures, UTC created_at and the inclusive policy window. Verified atomic concurrent retries, restart persistence and live DQ-24110 duplicate detection. All 60 tests and Ruff passed."
+- files_affected: "README.md, app/approvals/models/approval_draft.py, app/approvals/routes.py, app/approvals/rules.py, app/approvals/service.py, app/duplicates/__init__.py, app/duplicates/rules.py, app/duplicates/service.py, app/duplicates/tests/__init__.py, app/duplicates/tests/test_duplicates.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:43:44Z"
+- user_prompt: "Add and run pytest for pricing, all approval tiers, exact thresholds, backup approvers and duplicate detection."
+- assistant_response_summary: "Added 22 pytest cases covering mixed pricing, exact approval and confidence thresholds, all tiers, backup delegation, and persisted duplicates. All 82 tests passed in 1.44 seconds and Ruff passed. Uvicorn auto-reloaded the local SQLite snapshot."
+- files_affected: "app/pricing/tests/test_rules.py, app/approvals/tests/test_api.py, app/duplicates/tests/test_duplicates.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:46:37Z"
+- user_prompt: "Read stock_api.md and implement the HTTPX inventory client using batch request, timeouts, three attempts and exponential backoff"
+- assistant_response_summary: "Implemented InventoryClient.lookup for GET /v1/stock with 50-part batches, explicit timeouts, three attempts, exponential backoff and retry_after_seconds. Verified four drafts against the HTTP mock, 92 pytest cases and Ruff. Kept the running server in fixture mode."
+- files_affected: "README.md, app/main.py, app/approvals/models/stock_reading.py, app/approvals/stock.py, app/approvals/tests/test_rules.py, app/inventory/__init__.py, app/inventory/client.py, app/inventory/models/__init__.py, app/inventory/models/stock_reading.py, app/inventory/tests/__init__.py, app/inventory/tests/test_client.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:47:50Z"
+- user_prompt: "lets test it"
+- assistant_response_summary: "Ran 92 passing tests and Ruff. Verified all 10 routing decisions, 50/50/1 batching, 503 recovery and exhaustion with 2.02s/4.02s backoff, and a forced read timeout using temporary HTTP servers."
+- files_affected: ".chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:48:49Z"
+- user_prompt: "refresh the application every time we create a new module"
+- assistant_response_summary: "Set the project convention in AGENTS.md, installed and pinned watchfiles, restarted Uvicorn with Python and JSON reload, and verified module creation and removal each triggered a successful reload with all four API paths."
+- files_affected: "AGENTS.md, README.md, requirements.txt, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:50:57Z"
+- user_prompt: "Handle missing, stale and unavailable stock with specialist review flags, never block quote processing when retries are exhausted"
+- assistant_response_summary: "Hardened inventory lookups and partial responses so exhausted retries preserve pricing, escalation, and duplicate receipts while assigning specialist review. Added 12 tests. All 104 tests and Ruff passed. Verified missing, stale, and zero-stock flags on the refreshed server."
+- files_affected: "README.md, app/approvals/stock.py, app/approvals/service.py, app/approvals/tests/test_stock_review.py, app/inventory/client.py, app/inventory/tests/test_client.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:53:37Z"
+- user_prompt: "integrate pricing,inventory, routing, process all ten drafts with python -m app.process and generate outputs/routing_results.json preserving input order"
+- assistant_response_summary: "Implemented and ran python -m app.process, producing ten ordered JSON results with shared stock, pricing and approval decisions. Verified one 30-part HTTP batch, identical fixture output, API parity, 107 passing tests and Ruff."
+- files_affected: "README.md, app/main.py, app/approvals/service.py, app/approvals/stock.py, app/process/__init__.py, app/process/__main__.py, app/process/service.py, app/process/tests/__init__.py, app/process/tests/test_batch.py, outputs/routing_results.json, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T22:56:23Z"
+- user_prompt: "Use exactly these fields: draft_id, status, net_total, effective_discount_pct, approver_id, specialist_review_flags, duplicate_of.\n\nUse specialits_only, approver_required or duplicate as statuses, use two decimals, null where inapplicable and flags containing line and reason"
+- assistant_response_summary: "Updated export_row and regenerated all ten ordered routing results with exactly seven fields, the requested status spellings, fixed two-decimal strings, nulls and line/reason flags. All 107 tests and Ruff passed."
+- files_affected: "README.md, app/process/__main__.py, app/process/service.py, app/process/tests/test_batch.py, outputs/routing_results.json, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T23:02:09Z"
+- user_prompt: "Build FastAPI endpoints to process samples,list quotes, view details, approve and reject. Persist quotes and decisions in SQLite. Reuse the exisiting processing logic"
+- assistant_response_summary: "Added five /quotes endpoints using evaluate_drafts and QuoteService, SQLite snapshots and transactional decision history. Verified all ten samples on the running server with no live decisions. All 115 tests and Ruff passed."
+- files_affected: "README.md, app/main.py, app/process/service.py, app/process/models/__init__.py, app/process/models/evaluation.py, app/quotes/__init__.py, app/quotes/errors.py, app/quotes/models/__init__.py, app/quotes/models/decision_record.py, app/quotes/models/decision_request.py, app/quotes/models/detail.py, app/quotes/models/summary.py, app/quotes/repository.py, app/quotes/routes.py, app/quotes/rules.py, app/quotes/service.py, app/quotes/tests/__init__.py, app/quotes/tests/test_api.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T23:04:44Z"
+- user_prompt: "Enforce specialist-first approval and assigned approver permissions usin X-user-id, and approvers.csv. Prevent unauthorized and repeated approvals"
+- assistant_response_summary: "Enforced specialist-first routing and X-User-Id on approve and reject. Rechecked assigned users and backups against imported approvers.csv, restricted SQLite to one decision per step and moved two untouched escalations to specialist review. All 127 tests and Ruff passed. Verified the live server with zero saved decisions."
+- files_affected: "README.md, app/approvals/service.py, app/approvals/tests/test_api.py, app/quotes/models/decision_request.py, app/quotes/repository.py, app/quotes/routes.py, app/quotes/rules.py, app/quotes/service.py, app/quotes/tests/test_api.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T23:08:14Z"
+- user_prompt: "add transactional audit logging for every action,including actor, timestamp, draft ID, previous status, and new status, expose an audit endpoint"
+- assistant_response_summary: "Added SQLite audit_events in the workflow transaction for processing, routing receipts, reassignments and decisions. Exposed GET /audit and GET /quotes/{draft_id}/audit. Verified ten imported quotes, two reconciliation events, rollback on audit failure, 136 passing tests and Ruff."
+- files_affected: "README.md, app/main.py, app/identity.py, app/approvals/routes.py, app/approvals/service.py, app/duplicates/service.py, app/quotes/migrations.py, app/quotes/repository.py, app/quotes/routes.py, app/quotes/service.py, app/audit/__init__.py, app/audit/models/__init__.py, app/audit/models/event.py, app/audit/routes.py, app/audit/service.py, app/audit/tests/__init__.py, app/audit/tests/test_api.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T23:09:48Z"
+- user_prompt: "Add tests for inventory retries, exhausted retries, stale data, missing stock, unauthorized approvals and audit history. mock external responses and run all test, if something fails, explain the failure, identify the root cause and implement the smallest appropriate fix. Do not weaken the tests."
+- assistant_response_summary: "Added 14 HTTPX MockTransport and temporary SQLite test cases for retry recovery and exhaustion, stock and reporting freshness boundaries, missing stock, unauthorized approvals and persistent audit history. All 150 tests and Ruff passed. No production fixes or weakened assertions."
+- files_affected: "app/inventory/tests/test_client.py, app/quotes/tests/test_inventory.py, app/audit/tests/test_api.py, ridgeline.sqlite3, .chat-history/log.md"
+---
+- timestamp: "2026-12-11T23:13:19Z"
+- user_prompt: "Update the readme.md using exactly these headings in order: Ridgeline Quote Approvals, Repository, How to Run, Approach, Reliability, Production. Include setup commands, design decisions and Stubs, Add a mermaid production diagram showing corporate authentication, private connectivy, PostgreSQL, read-only integrations, notifications and monitory , document deployment, approval time metrics, configurable policy changes, implementation limitations and improvements for couple weeks"
+- assistant_response_summary: "Rewrote README.md with the six specified headings, setup and API examples, policy changes and stubs, reliability, a Mermaid production design, deployment, approval metrics, limitations and a two-week plan. Verified 150 tests in a clean environment, matching exports, isolated API examples, local links and Mermaid syntax."
+- files_affected: "README.md, .chat-history/log.md"

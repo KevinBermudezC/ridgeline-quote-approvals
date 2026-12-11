@@ -1,0 +1,11 @@
+{
+  "manager_discount_above_pct": "15",
+  "manager_net_at_least": "25000.00",
+  "vp_discount_above_pct": "25",
+  "pricing_review": {
+    "min_extraction_confidence": "0.85",
+    "max_export_age_hours": 36
+  },
+  "max_stock_age_hours": 24,
+  "duplicate_window_hours": 24
+}
