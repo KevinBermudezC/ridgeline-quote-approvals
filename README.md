@@ -160,3 +160,5 @@ Exclude duplicates and preview receipts. Report median and 95th percentile by re
 |---|---|
 | Week 1 | Integrate corporate sign-in and role-based reads, add a production clock, port storage to PostgreSQL and test concurrent decisions and restore procedures in staging. |
 | Week 2 | Pilot live draft intake, audited line edits with repricing and rerouting, and reassignment for changed availability. Add retryable notifications and an approval-time dashboard. Validate the pilot with specialists before widening access. |
+
+GitHub Link: https://github.com/KevinBermudezC/ridgeline-quote-approvals
